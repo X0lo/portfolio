@@ -86,8 +86,8 @@
 
 .Nom {
   position: relative;
-    font-size: 6vw;
-font-weight: 700;
+  font-size: 6vw;
+  font-weight: 700;
 /*
   opacity: var(--opacite-texte);
   transition: opacity 0.1s linear;
@@ -148,6 +148,40 @@ body {
   width: 100%;
   aspect-ratio: 1;
   object-fit:cover;
+}
+
+
+#loader {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: var(--encre);
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: opacity 0.6s ease, visibility 0.6s ease;
+}
+
+#loader.cache {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.loader-spinner {
+  width: 40px;
+  height: 40px;
+  border: 3px solid var(--fondu);
+  border-top-color: var(--blanc);
+  border-radius: 50%;
+  animation: rotation 0.8s linear infinite;
+}
+
+@keyframes rotation {
+  to { transform: rotate(360deg); }
 }
 
  @media (max-width: 480px) {
@@ -293,6 +327,11 @@ outline: solid 1px black;
 </head>
 <body>
 
+<div id="loader">
+  <div class="loader-spinner"></div>
+</div>
+
+
 <div id="header">
 
 
@@ -305,7 +344,7 @@ outline: solid 1px black;
 
 
   <div class="Coordonnées">
-      <h2> Coordonnées </h2>
+      <h1> Coordonnées </h1>
       <p> mathieu.brebion@ensci.com</p>
   </div>
 </div>
@@ -348,6 +387,7 @@ window.addEventListener('touchmove', (e) => {
     if (premierItem) premierItem.classList.add('ouvert');
   }
 }, { passive: true });
+
 fetch('project.json')
   .then(r => r.json())
   .then(photos => {
@@ -358,6 +398,8 @@ fetch('project.json')
     }
 
     const container = document.getElementById('grid-container');
+    const promessesImages = []; // suit le chargement de chaque image
+
 
     const observer = new IntersectionObserver((entries) => {
       if (!aDejaScrolle) return;
@@ -380,6 +422,12 @@ fetch('project.json')
       img.src = photo.src;
       img.alt = photo.alt;
       img.className = 'grid-item';
+
+      const promesseImg = new Promise((resolve) => {
+        img.addEventListener('load', resolve);
+        img.addEventListener('error', resolve); // résout aussi en cas d'erreur, pour ne pas bloquer indéfiniment
+      });
+      promessesImages.push(promesseImg);
 
       const infos = document.createElement('div');
       infos.className = 'grid-item-infos';
@@ -407,8 +455,17 @@ fetch('project.json')
         item.classList.toggle('ouvert');
       });
 
+          Promise.all(promessesImages).then(() => {
+      document.getElementById('loader').classList.add('cache');
+    });
+  })
+  .catch(err => {
+    console.error('Erreur chargement JSON:', err);
+    document.getElementById('loader').classList.add('cache'); // cache aussi en cas d'erreur, pour ne pas bloquer l'accès au site
+  
       observer.observe(item);
     });
+    
   })
   .catch(err => console.error('Erreur chargement JSON:', err));
 </script>
