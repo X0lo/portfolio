@@ -1,0 +1,80 @@
+  
+  [
+
+      {
+    "src": "assets/image7.png",
+    "alt": "Image 7",
+    "titre": "DANSE",
+    "date": "Oct 2025",
+    "description": "J'ai digitalisé mon pote Zakine pour le faire danser ! ",
+  "images_supplementaires": [
+    "assets/DANSE3.png",
+    "assets/Danse2.png"
+  ]
+  },
+       {
+    "id": "PremierePhoto",
+    "src": "assets/Station.png",
+    "alt": "Image 1",
+    "titre": "Station",
+    "date": "Oct 2024",
+    "description": "Nous avons travaillé sur l'aménagement d'un tier lieux en vue de travaux encombrants. "
+  },
+        {
+    "src": "assets/Habmetal.jpg",
+    "alt": "Image 7",
+    "titre": "ARAIGNEES",
+    "date": "Fev 2026",
+    "description": " Tabouret en métal, assise en alluminium, structure en acier.",
+  "images_supplementaires": [
+
+  ]
+  },
+        {
+    "src": "assets/Habbois.jpg",
+    "alt": "Image 7",
+    "titre": "Pied",
+    "date": "Fev 2026",
+    "description": " Chaise en bois de chêne et en mdf noir",
+  "images_supplementaires": [
+    "assets/Retouche2.jpg",
+    "assets/Retouche12.jpg"
+  ]
+  },
+        {
+    "src": "assets/Tony1.png",
+    "alt": "Image 7",
+    "titre": "Mon Choux",
+    "date": "Avr 2026",
+    "description": "Nous avons travaillé sue les techniques d'ennoblissement naturels en nous concentrant sur les propriétés du choux rouge",
+  "images_supplementaires": [
+    "assets/Tony2.png",
+    "assets/Tonynuancier.png"
+  ]
+  },
+        {
+    "src": "assets/ELI.jpg",
+    "alt": "Image 7",
+    "titre": "Tête de champignon",
+    "date": "Mai 2026",
+    "description": "Casque moulé en mycélium, inspiré des playmobils",
+  "images_supplementaires": [
+    "assets/coiffe.png",
+    "assets/image2.jpg"
+  ]
+  },
+        {
+    "src": "assets/CasquetteEli.jpg",
+    "alt": "Image 7",
+    "titre": "Swag de champignon",
+    "date": "Juin 2026",
+    "description": " Casquette moulée en mycélium, inspiré des playmobils",
+  "images_supplementaires": [
+    "assets/Casquettemoule.png",
+    "assets/PhotoMoule.jpg"
+
+  ]
+  }
+
+
+]

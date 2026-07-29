@@ -1,0 +1,546 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+
+  <script type="importmap">
+{
+  "imports": {
+    "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+
+    
+  }
+}
+</script>
+
+
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>MathieuPascalAntonio</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Cinzel:wght@400;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@900&display=swap" rel="stylesheet">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&display=swap" rel="stylesheet">
+  
+  <style>
+
+        :root {
+      --encre:      #1a1209;
+      --orange:     #ff9100;
+      --brun:       #6b4c2a;
+      --brun-clair: #c4a882;
+      --parchemin:  #f0e6d0;
+      --blanc:      #ffffff;
+      --bleu:       #4a90d9;
+      --panneau-bg: rgba(255,255,255,0.21);
+
+      --blanc-titre: rgba(255, 255, 255, 0.8);
+           
+      --fondu: rgba(255,255,255,0.5);
+
+      --blur:       blur(20px);
+      --rose:       #e62243;
+
+
+      --Fondbleu:   rgb(43, 0, 255);
+      --Fondrose:   #e62243;
+      --Fondvert:   chartreuse;
+      --Fondviolet: #b700ff;
+      --Fondblanc:   #c4a882;
+
+      /* Pilotée en JS selon la rotation de la sphère 3D — valeur par défaut au chargement */
+      --opacite-texte: 1;
+    }
+
+
+    * { margin:0; padding:0; box-sizing:border-box;    font-family: 'Poppins', 'Segoe UI', sans-serif;
+
+  
+/*
+    outline: 1px solid red;*/
+
+
+}
+
+  #header {
+  z-index: 1;
+  display:flex;
+  align-items: flex-end;
+  font-family: 'Poppins', 'Segoe UI', sans-serif;
+
+  /*
+  color: var(--panneau-bg);
+  */
+
+  color: var(--blanc-titre);
+  backdrop-filter: var(--blur);
+
+  /*
+  background-color:chartreuse;
+  /*filter: sepia(1);*/
+
+  overflow: hidden;
+  position: relative;
+  min-height: 20vh;
+  
+  border-top-left-radius: 0rem;
+  border-top-right-radius: 0rem;
+}
+
+.Nom {
+  position: relative;
+    font-size: 6vw;
+font-weight: 700;
+
+/*
+  opacity: var(--opacite-texte);
+  transition: opacity 0.1s linear;
+
+   /* outline: solid 1px black ;*/
+
+}
+
+
+#scene-3d {
+  position: absolute;
+  width: 200px;
+  height: 200px;
+  z-index: 0;
+}
+
+
+.Coordonnées {
+  
+  position: relative;
+    font-size: 6vw;
+    overflow-wrap: break-word;
+    max-width: 100%;
+
+  /*opacity: var(--opacite-texte);
+  transition: opacity 0.1s linear;*/
+}
+.h2 {
+  background-color: black;
+  color: black;
+}
+
+body {
+  background-color: rgb(43, 0, 255); 
+   /* background-color: rgb(0, 42, 255); */
+  min-height: 100vh;
+}
+
+#corps {
+  position: relative;
+  z-index: 2;
+    padding-left: 3vw;
+    padding-right: 3vw;
+}
+
+.grid-container{
+  position: sticky;
+  display: grid;
+  width: auto;
+  grid-template-columns: repeat(3, 1fr);
+  grid-gap: 2vw;
+  align-items: center;
+  justify-content: center;
+  object-fit: contain;
+   /* opacity: var(--opacite-texte);
+    transition: opacity 0.1s linear;*/
+}
+
+
+.grid-item {
+  width: 100%;
+  aspect-ratio: 1;
+  object-fit:cover;
+}
+
+ @media (max-width: 480px) {
+  .grid-container {
+    grid-template-columns: 1fr;
+    grid-gap: 4vw; /* un peu plus d'espace entre les items en vertical, ça respire mieux */ 
+ /*   background-color: black;*/
+    padding-top: dvh;
+      height: auto;
+      width: 100%;
+  }
+  
+  
+  body{
+    height: 100dvh;
+    display: flex;
+    flex-direction: column;
+    
+  }
+
+.grid-item-wrapper:not(:first-child) {
+    display: none;
+  }
+
+#corps {
+  min-height: 0;
+  height:100dvh;
+
+    display: flex;
+    align-items: flex-start;
+    justify-content: center;
+   padding-top: 50px;
+
+   /*
+    background-color: black;*/
+
+}
+
+  .grid-item {
+    width: 100%;
+    height: auto;
+      
+    max-height: calc(100dvh - var(--hauteur-header, 200px) - 40px); /* espace dispo moins la marge */
+
+    aspect-ratio: auto;
+    object-fit: contain;
+  }
+}
+
+
+  #header {
+    flex: 0 0 auto;
+    padding: 3cqw;
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .Coordonnées {
+    pointer-events: none;
+    text-align: left;
+    margin-left: 0;
+    margin-top: 0;
+  }
+
+#scene-3d {
+  /*outline: solid 1px black ;*/
+  position: absolute;
+  bottom: 22%;
+  right: 4cqw;
+  width: 200px;
+  height: 200px;
+  z-index: -1; /* derrière tout le texte */
+}
+
+.grid-item-wrapper {
+  display: flex;
+  flex-direction: column;
+  max-height: 100%;
+}
+
+.grid-item-infos {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin-top: 1vw;
+  color: var(--fondu);
+  /*
+  opacity: var(--opacite-texte);
+  transition: opacity 0.1s linear;*/
+/*
+outline: solid 1px black;
+*/
+}
+
+.titre-projet {
+  font-weight: 600;
+  font-size: 1.25rem;
+}
+
+.date-projet {
+  font-weight: 400;
+}
+
+    
+.grid-item-description {
+  display: grid;
+  grid-template-rows: 0fr; /* fermé par défaut */
+  transition: grid-template-rows 0.4s ease, opacity 0.4s ease;
+  opacity: 0;
+  color: var(--fondu);
+  margin-top: 0.5vw;
+}
+
+.grid-item-wrapper.ouvert .grid-item-description {
+  grid-template-rows: 1fr; /* s'ouvre, épouse la hauteur du contenu réel */
+  opacity: 1;
+}
+
+.description-inner {
+  overflow: hidden; /* nécessaire pour que l'astuce grid-template-rows fonctionne */
+  min-height: 0;
+}
+
+.description-inner p {
+  font-size: 0.9rem;
+  line-height: 1.5;
+  padding-top: 0.5vw;
+}
+
+.description-galerie {
+  display: flex;
+  flex-direction: column;
+  gap: 2vw;
+ margin-top: 2vw;
+}
+
+.description-image {
+  width: 100%;
+  height: auto;
+}
+
+     </style>
+</head>
+<body>
+
+<div id="header">
+
+
+
+  <div class="Nom">
+          <h1>Mathieu <br> Pascal <br> Antonio</h1>
+  </div>
+
+    <canvas id="scene-3d"></canvas>
+
+
+  <div class="Coordonnées">
+      <h2> Coordonnées </h2>
+      <p> mathieu.brebion@ensci.com</p>
+  </div>
+</div>
+
+  <div id="corps">
+<div class="grid-container" id="grid-container"></div>
+
+<div class="photo-box">
+
+</div>
+  </div>
+
+<script>
+
+const couleursFond = [
+  'var(--Fondbleu)',
+  'var(--Fondrose)',
+  'var(--Fondvert)',
+  'var(--Fondviolet)',
+  'var(--Fondblanc)'
+];
+
+const couleurAleatoire = couleursFond[Math.floor(Math.random() * couleursFond.length)];
+document.body.style.backgroundColor = couleurAleatoire;
+
+let touchStartY = 0;
+
+window.addEventListener('touchstart', (e) => {
+  touchStartY = e.touches[0].clientY;
+}, { passive: true });
+
+window.addEventListener('touchmove', (e) => {
+  const deltaY = touchStartY - e.touches[0].clientY;
+  const premierItem = document.querySelector('.grid-item-wrapper');
+  if (!premierItem) return;
+
+  // Si l'utilisateur a swipé vers le haut d'au moins 50px, on ouvre le premier item
+  if (deltaY > 50) {
+    const premierItem = document.querySelector('.grid-item-wrapper');
+    if (premierItem) premierItem.classList.add('ouvert');
+  }
+}, { passive: true });
+fetch('project.json')
+  .then(r => r.json())
+  .then(photos => {
+
+    for (let i = photos.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [photos[i], photos[j]] = [photos[j], photos[i]];
+    }
+
+    const container = document.getElementById('grid-container');
+
+    const observer = new IntersectionObserver((entries) => {
+      if (!aDejaScrolle) return;
+
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('ouvert');
+        } else {
+          entry.target.classList.remove('ouvert');
+        }
+      });
+    }, { threshold: 0.5 });
+
+    photos.forEach(photo => {
+      const item = document.createElement('div');
+      item.className = 'grid-item-wrapper';
+      item.style.cursor = 'pointer';
+
+      const img = document.createElement('img');
+      img.src = photo.src;
+      img.alt = photo.alt;
+      img.className = 'grid-item';
+
+      const infos = document.createElement('div');
+      infos.className = 'grid-item-infos';
+      infos.innerHTML = `<p class="titre-projet">${photo.titre}</p><p class="date-projet">${photo.date}</p>`;
+
+      const imagesSupp = (photo.images_supplementaires || [])
+        .map(src => `<img src="${src}" class="description-image" alt="${photo.titre}">`)
+        .join('');
+
+      const description = document.createElement('div');
+      description.className = 'grid-item-description';
+      description.innerHTML = `
+        <div class="description-inner">
+          <p>${photo.description || ''}</p>
+          <div class="description-galerie">${imagesSupp}</div>
+        </div>
+      `;
+
+      item.appendChild(img);
+      item.appendChild(infos);
+      item.appendChild(description);
+      container.appendChild(item);
+
+      item.addEventListener('click', () => {
+        item.classList.toggle('ouvert');
+      });
+
+      observer.observe(item);
+    });
+  })
+  .catch(err => console.error('Erreur chargement JSON:', err));
+</script>
+
+
+<script type="module">
+
+  /*
+import * as THREE from 'three';
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+
+
+const canvas = document.getElementById('scene-3d');
+const header = document.getElementById('header');
+
+const canvasSize = 180;
+
+const scene = new THREE.Scene();
+const camera = new THREE.PerspectiveCamera(40,1, 0.1, 100);
+const renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true });
+renderer.setSize(canvasSize, canvasSize);
+renderer.setPixelRatio(window.devicePixelRatio);
+
+// Forme de base : sphère, comme dans ton patch — dim élevé pour un rendu lisse
+const geometry = new THREE.SphereGeometry(1, 64, 64);
+
+
+const material = new THREE.MeshStandardMaterial({
+  color: 0xffffff, // reprend ta couleur --brun-clair, ajustable
+  roughness: 0.4,
+  metalness: 0.1
+});
+
+const forme = new THREE.Mesh(geometry, material);
+scene.add(forme);
+
+// Éclairage — équivalent du rendu jit.world
+const light = new THREE.DirectionalLight(0xffffff, 1.2);
+light.position.set(5, 5, 5);
+scene.add(light);
+scene.add(new THREE.AmbientLight(0xffffff, 0.4));
+
+camera.position.set(-0.01, 0, -3); // au lieu de camera.position.z = 3
+
+
+
+const controls = new OrbitControls(camera, renderer.domElement);
+controls.enableDamping = true; // ajoute une inertie fluide au mouvement
+controls.dampingFactor = 0.05;
+controls.enableZoom = false; // désactive le zoom molette, souvent gênant sur un site
+controls.enablePan = false; // désactive le déplacement latéral, on veut juste tourner autour
+
+// --- Pilotage de l'opacité du texte selon la rotation de la sphère ---
+// getAzimuthalAngle() renvoie un angle entre -PI et PI selon la position
+// de la caméra autour de la sphère (donc selon le sens où on l'a fait tourner)
+const OPACITE_MIN = 0; // jamais totalement invisible, sinon illisible/inaccessible
+const OPACITE_MAX = 1;
+
+function animate() {
+  requestAnimationFrame(animate);
+
+  controls.update(); // nécessaire pour que l'inertie (damping) fonctionne
+
+  const angle = controls.getAzimuthalAngle(); // entre -PI et PI
+  const t = (angle + Math.PI) / (Math.PI * 2); // normalisé entre 0 et 1
+  const opacite = OPACITE_MIN + t * (OPACITE_MAX - OPACITE_MIN);
+
+  document.documentElement.style.setProperty('--opacite-texte', opacite.toFixed(3));
+
+  forme.rotation.x += 0.003;
+  forme.rotation.y += 0.006;
+  renderer.render(scene, camera);
+}
+animate();
+
+window.addEventListener('resize', () => {
+renderer.setSize(canvasSize, canvasSize);
+camera.aspect = 1; // carré, donc ratio 1:1
+camera.updateProjectionMatrix();
+});
+
+photos.forEach(photo => {
+  const item = document.createElement('div');
+  item.className = 'grid-item-wrapper';
+  item.style.cursor = 'pointer';
+
+  const img = document.createElement('img');
+  img.src = photo.src;
+  img.alt = photo.alt;
+  img.className = 'grid-item';
+
+  const infos = document.createElement('div');
+  infos.className = 'grid-item-infos';
+  infos.innerHTML = `<p class="titre-projet">${photo.titre}</p><p class="date-projet">${photo.date}</p>`;
+
+  // Nouveau : bloc description, replié par défaut
+  const description = document.createElement('div');
+  description.className = 'grid-item-description';
+  description.innerHTML = `<div class="description-inner"><p>${photo.description || ''}</p></div>`;
+
+  const imagesSupp = (photo.images_supplementaires || [])
+  .map(src => `<img src="${src}" class="description-image" alt="${photo.titre}">`)
+  .join('');
+
+description.innerHTML = `
+  <div class="description-inner">
+    <p>${photo.description || ''}</p>
+    <div class="description-galerie">${imagesSupp}</div>
+  </div>
+`;
+
+  item.appendChild(img);
+  item.appendChild(infos);
+  item.appendChild(description);
+  container.appendChild(item);
+
+  // Clic sur l'image ou les infos = toggle l'ouverture
+  item.addEventListener('click', () => {
+    item.classList.toggle('ouvert');
+  });
+
+    observer.observe(item); // ← ajoute cette ligne
+});
+*/
+</script>
+</body>
+</html>
