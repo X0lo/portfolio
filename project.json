@@ -9,7 +9,7 @@
     "description": "J'ai digitalisé mon pote Zakine pour le faire danser ! ",
   "images_supplementaires": [
     "assets/DANSE3.png",
-    "assets/Danse2.png"
+    "assets/DANSE2.png"
   ]
   },
        {
@@ -37,9 +37,9 @@
     "date": "Fev 2026",
     "description": " Chaise en bois de chêne et en mdf noir",
   "images_supplementaires": [
-    "assets/Retouche2.jpg",
-    "assets/Retouche12.jpg"
-  ]
+    "assets/RETOUCHE2.jpg",
+    "assets/RETOUCHE12.jpg"
+  ] 
   },
         {
     "src": "assets/Tony1.png",
@@ -59,12 +59,12 @@
     "date": "Mai 2026",
     "description": "Casque moulé en mycélium, inspiré des playmobils",
   "images_supplementaires": [
-    "assets/coiffe.png",
-    "assets/image2.jpg"
+    "assets/Coiffe.png",
+    "assets/image2.JPG"
   ]
   },
         {
-    "src": "assets/CasquetteEli.jpg",
+    "src": "assets/CasquetteELI.JPG",
     "alt": "Image 7",
     "titre": "Swag de champignon",
     "date": "Juin 2026",
